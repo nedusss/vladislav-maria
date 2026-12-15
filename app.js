@@ -1,19 +1,36 @@
 const main=document.querySelector('main')
 history.scrollRestoration='manual'
-scrollTo(0,0)
+const cover=document.getElementById('cover')
+const returning=history.state?.mapScroll
+if(returning==null) scrollTo(0,0)
+if(/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
+ for(const link of document.querySelectorAll('.alternate')){
+  link.href='https://maps.apple.com/?daddr='+new URL(link.href).searchParams.get('destination')+'&dirflg=d'
+  link.textContent='Apple Карты'
+ }
+}
+document.querySelectorAll('.directions a,.seal').forEach(a=>a.addEventListener('click',()=>{
+ history.replaceState({mapScroll:scrollY},'')
+}))
+window.addEventListener('pageshow',()=>{
+ if(history.state?.mapScroll!=null){
+  scrollTo(0,history.state.mapScroll)
+  history.replaceState(null,'')
+ }
+})
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){e.target.classList.remove('wait');observer.unobserve(e.target)}
-}))
+}),{rootMargin:"160px 0px"})
 document.querySelectorAll('section, article, figure, footer,.farewell').forEach(el=>el.classList.add('wait'))
-cover.onclick=async ()=>{
+async function openLetter(skip=false){
  cover.disabled=true
- cover.className='open'
+ if(!skip) cover.className='open'
  const reveal=cover.getAnimations().find(animation=>animation.animationName==='reveal')
- if(reveal) await reveal.finished.catch(()=>{})
+ if(reveal) await Promise.race([reveal.finished.catch(()=>{}),new Promise(resolve=>setTimeout(resolve,3300))])
  cover.hidden=true
  main.inert=false
  document.body.className=''
- document.querySelectorAll('.chain,.facade,.silk,section,.divider,.seal,.venue,#calendar,#timer,.hearts').forEach(el=>details.observe(el))
+ document.querySelectorAll('.chain,.facade,.silk,.divider,.seal,#timer,.hearts').forEach(el=>details.observe(el))
  document.querySelectorAll('.wait').forEach(el=>observer.observe(el))
 }
 const photo=document.querySelector('dialog')
@@ -54,7 +71,11 @@ pearlStrand('M533 202 C486 141 452 66 510 36 Q566 10 583 74 C641 32 684 104 625 
 pearlStrand('M403 197 C344 155 284 82 336 42 Q369 20 397 58 C431 -4 508 26 488 96 Q474 150 403 197Z',23,true)
 document.querySelectorAll('.silk i').forEach((el,i)=>el.style.setProperty('--delay',i*.08+'s'))
 const details=new IntersectionObserver(entries=>{
- for(const entry of entries) entry.target.classList.toggle('playing',entry.isIntersecting)
+ for(const entry of entries){
+  if(!entry.isIntersecting) continue
+  entry.target.classList.add('playing')
+  details.unobserve(entry.target)
+ }
 },{threshold:.1})
 const weddingDay = `<em>12<svg aria-hidden="true" viewBox="0 0 40 40">
  <circle cx="20" cy="20" r="19" pathLength="100" />
@@ -87,3 +108,9 @@ new IntersectionObserver(([entry])=>{
  updateTimer()
 },{rootMargin:'180px'}).observe(timer)
 document.addEventListener('visibilitychange',updateTimer)
+
+cover.onclick=()=>openLetter()
+if(returning!=null){
+ document.querySelectorAll('.wait').forEach(el=>el.classList.remove('wait'))
+ openLetter(true)
+}
