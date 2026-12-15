@@ -61,8 +61,6 @@ article{margin-bottom:5cqw}
 header{padding-top:16cqw;background:linear-gradient(transparent 35%,#fffaf6 99cqw),url(satin.webp) center top/100% auto no-repeat}
 header h1{margin:15cqw auto}
 .divider{position:relative;width:78%;margin:auto;height:16cqw;background:url(lace-strip.webp) center/100% auto no-repeat}
-.directions div{display:flex;justify-content:center;gap:4cqw}
-.directions div a{font-size:max(15px,4.3cqw);min-height:44px;padding:12px 0;border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:#704d39}
 @font-face{font-family:Note;src:url(bad-script-ru.woff2);font-display:swap}
 footer{padding-bottom:0}
 .farewell{display:grid;place-content:center end;text-align:right;padding-right:8cqw;aspect-ratio:1.15;background:linear-gradient(#f6ebe1,transparent 20%),url(satin.webp) center/cover;font:7.4cqw/1.65 Note,serif;color:#523c2a}

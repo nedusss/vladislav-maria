@@ -3,13 +3,7 @@ history.scrollRestoration='manual'
 const cover=document.getElementById('cover')
 const returning=history.state?.mapScroll
 if(returning==null) scrollTo(0,0)
-if(/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
- for(const link of document.querySelectorAll('.alternate')){
-  link.href='https://maps.apple.com/?daddr='+new URL(link.href).searchParams.get('destination')+'&dirflg=d'
-  link.textContent='Apple Карты'
- }
-}
-document.querySelectorAll('.directions a,.seal').forEach(a=>a.addEventListener('click',()=>{
+document.querySelectorAll('.directions,.seal').forEach(a=>a.addEventListener('click',()=>{
  history.replaceState({mapScroll:scrollY},'')
 }))
 window.addEventListener('pageshow',()=>{
