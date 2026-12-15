@@ -1,0 +1,22 @@
+#calendar em::before{content:none}
+#calendar em svg{
+ position:absolute;
+ inset:0;
+ margin:auto;
+ width:auto;
+ height:100%;
+ fill:none;
+ stroke:#aa855c;
+ stroke-width:1.35;
+ stroke-linecap:round;
+ transform:rotate(-48deg);
+ pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference){
+ #calendar circle{
+  stroke-dasharray:100;
+  stroke-dashoffset:100;
+  transition:stroke-dashoffset 1.65s cubic-bezier(.36,.03,.24,1) .18s;
+ }
+ #calendar .circled circle{stroke-dashoffset:0}
+}
