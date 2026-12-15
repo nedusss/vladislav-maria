@@ -151,3 +151,24 @@ header h1 span,header time{display:block}
  :is(.chain,.hearts) i:nth-child(27n+13){--shine:1.15s}
  :is(.chain,.hearts) i:nth-child(27n+22){--shine:1.9s}
 }
+
+/* Keep both pearl strands within the first screen. */
+header{
+ min-height:calc(100svh - 28cqw);
+ display:flex;flex-direction:column;justify-content:space-between;
+ padding:clamp(10cqw,11svh,23cqw) 0 7cqw;
+ background-size:100% 100%,100% 100%;
+ background-image:linear-gradient(transparent 35%,#fffaf6 95%),url(satin.webp)
+}
+header h1{margin:clamp(7cqw,9svh,16cqw) auto}
+header+.chain{height:28cqw}
+@media(min-width:511px) and (max-height:765px){
+ header{padding:9cqw 0 4cqw}
+ header h1{margin:6cqw auto;font-size:min(16cqw,10svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .direct header h1>*,.direct header time{animation:inscription 1.65s ease-out backwards}
+ .direct header h1 small{animation-delay:.35s}
+ .direct header h1 span:last-child{animation-delay:.6s}
+ .direct header time{animation-delay:.95s}
+}
