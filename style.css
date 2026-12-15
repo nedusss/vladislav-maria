@@ -164,3 +164,6 @@ header+.chain{height:28cqw}
  header{padding:9cqw 0 4cqw}
  header h1{margin:6cqw auto;font-size:min(16cqw,10svh)}
 }
+
+.groom{width:4.3em;height:1.25em;vertical-align:-.30em}
+h1 .groom{display:block;margin:auto}
