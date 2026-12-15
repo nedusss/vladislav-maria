@@ -1,7 +1,7 @@
 @font-face{font-family:C;font-display:swap;src:url(cormorant.woff2)}@font-face{font-family:C;font-display:swap;src:url(cormorant-ru.woff2);unicode-range:U+0400-04FF}@font-face{font-family:V;font-display:swap;src:url(greatvibes.ttf)}
 *{box-sizing:border-box}body{margin:auto;max-width:510px;text-align:center;color:#392e2d;background:#e6dcd8;font:20px/1.26 C,serif}body:before{content:"";position:fixed;inset:-40px;background:url(cover.webp) center/cover;filter:blur(19px) saturate(.33);opacity:.55;z-index:-1}
 .closed{overflow:hidden}button,a{cursor:pointer;color:inherit;font:inherit;border:none}
-#cover{position:fixed;inset:0;margin:auto;width:min(100%,max(510px,56.25dvh));height:100%;padding:0;overflow:hidden;background:radial-gradient(ellipse at center,#fff 15%,#ffe8c7 38%,#b98158);z-index:5;perspective:2400px;perspective-origin:50% 0;box-shadow:0 0 70px #462d2638}
+#cover{position:fixed;inset:0;margin:auto;width:min(100vw,510px);width:min(100vw,max(510px,56.25dvh));height:100%;height:100dvh;padding:0;overflow:hidden;background:radial-gradient(ellipse at center,#fff 15%,#ffe8c7 38%,#b98158);z-index:5;perspective:2400px;perspective-origin:50% 0;box-shadow:0 0 70px #462d2638}
 #cover i{will-change:transform;position:absolute;inset:0;background:url(cover.webp) center/100% 100%;filter:grayscale(1) sepia(.56) saturate(1.17) hue-rotate(-8deg) brightness(.99);transform-origin:top}
 #cover i+i{clip-path:polygon(0 26.7%,33% 45.2%,39% 42%,44% 40.9%,49% 40.45%,52% 40.6%,56% 41.4%,60% 42.6%,66% 45.3%,100% 26.8%,100% 100%,0 100%)}
 #cover span{position:absolute;top:78%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#77583995;border:1px solid #fffc;border-radius:60px;color:white;padding:9px 23px;font-size:clamp(16px,2.4vh,22px);animation:pulse 2s 2 alternate}
@@ -163,10 +163,4 @@ header+.chain{height:28cqw}
 @media(min-width:511px) and (max-height:765px){
  header{padding:9cqw 0 4cqw}
  header h1{margin:6cqw auto;font-size:min(16cqw,10svh)}
-}
-@media(prefers-reduced-motion:no-preference){
- .direct header h1>*,.direct header time{animation:inscription 1.65s ease-out backwards}
- .direct header h1 small{animation-delay:.35s}
- .direct header h1 span:last-child{animation-delay:.6s}
- .direct header time{animation-delay:.95s}
 }

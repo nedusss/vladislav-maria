@@ -103,15 +103,9 @@ new IntersectionObserver(([entry])=>{
 },{rootMargin:'180px'}).observe(timer)
 document.addEventListener('visibilitychange',updateTimer)
 
-if(returning==null && new URLSearchParams(location.search).get('envelope')==='1'){
- document.body.classList.add('closed')
- main.inert=true
- cover.hidden=false
+if(returning==null){
  cover.onclick=()=>openLetter()
 }else{
- if(returning==null)main.classList.add('direct')
- openLetter(true)
-}
-if(returning!=null){
  document.querySelectorAll('.wait').forEach(el=>el.classList.remove('wait'))
+ openLetter(true)
 }
